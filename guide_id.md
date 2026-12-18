@@ -25,8 +25,8 @@ Model yang dipakai `deepclaude` secara default (per konfigurasi saat ini di `dee
 | `ANTHROPIC_MODEL` | `deepseek-v4-pro[1m]` | Model utama saat `claude` dijalankan |
 | `ANTHROPIC_DEFAULT_OPUS_MODEL` | `deepseek-v4-pro[1m]` | Pengganti tier "Opus" (task berat) |
 | `ANTHROPIC_DEFAULT_SONNET_MODEL` | `deepseek-v4-pro[1m]` | Pengganti tier "Sonnet" (task standar) |
-| `ANTHROPIC_DEFAULT_HAIKU_MODEL` | `deepseek-v4-flash` | Pengganti tier "Haiku" (task ringan/cepat) |
-| `CLAUDE_CODE_SUBAGENT_MODEL` | `deepseek-v4-flash` | Model yang dipakai subagent (mis. hasil `Task`/`Agent` tool) |
+| `ANTHROPIC_DEFAULT_HAIKU_MODEL` | `deepseek-flash` | Pengganti tier "Haiku" (task ringan/cepat) |
+| `CLAUDE_CODE_SUBAGENT_MODEL` | `deepseek-flash` | Model yang dipakai subagent (mis. hasil `Task`/`Agent` tool) |
 
 `[1m]` menandakan varian context window besar (1 juta token) dari model pro tersebut. Dengan pemetaan ini, semua tier model Claude Code otomatis diarahkan ke model DeepSeek yang setara dari sisi peran (berat vs ringan), tanpa perlu mengubah cara kamu memakai Claude Code sehari-hari.
 
@@ -133,8 +133,8 @@ export ANTHROPIC_AUTH_TOKEN="<key DeepSeek kamu>"
 export ANTHROPIC_MODEL="deepseek-v4-pro[1m]"
 export ANTHROPIC_DEFAULT_OPUS_MODEL="deepseek-v4-pro[1m]"
 export ANTHROPIC_DEFAULT_SONNET_MODEL="deepseek-v4-pro[1m]"
-export ANTHROPIC_DEFAULT_HAIKU_MODEL="deepseek-v4-flash"
-export CLAUDE_CODE_SUBAGENT_MODEL="deepseek-v4-flash"
+export ANTHROPIC_DEFAULT_HAIKU_MODEL="deepseek-flash"
+export CLAUDE_CODE_SUBAGENT_MODEL="deepseek-flash"
 export CLAUDE_CODE_EFFORT_LEVEL="max"
 
 exec claude --dangerously-skip-permissions "$@"

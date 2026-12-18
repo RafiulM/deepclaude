@@ -25,8 +25,8 @@ The models `deepclaude` uses by default (per the current configuration in `deepc
 | `ANTHROPIC_MODEL` | `deepseek-v4-pro[1m]` | Primary model when `claude` runs |
 | `ANTHROPIC_DEFAULT_OPUS_MODEL` | `deepseek-v4-pro[1m]` | Replacement for the "Opus" tier (heavy tasks) |
 | `ANTHROPIC_DEFAULT_SONNET_MODEL` | `deepseek-v4-pro[1m]` | Replacement for the "Sonnet" tier (standard tasks) |
-| `ANTHROPIC_DEFAULT_HAIKU_MODEL` | `deepseek-v4-flash` | Replacement for the "Haiku" tier (light/fast tasks) |
-| `CLAUDE_CODE_SUBAGENT_MODEL` | `deepseek-v4-flash` | Model used by subagents (e.g., results from the `Task`/`Agent` tool) |
+| `ANTHROPIC_DEFAULT_HAIKU_MODEL` | `deepseek-flash` | Replacement for the "Haiku" tier (light/fast tasks) |
+| `CLAUDE_CODE_SUBAGENT_MODEL` | `deepseek-flash` | Model used by subagents (e.g., results from the `Task`/`Agent` tool) |
 
 `[1m]` denotes the large-context-window variant (1 million tokens) of that pro model. With this mapping, every Claude Code model tier is automatically routed to the DeepSeek model that matches its role (heavy vs. light), without changing how you use Claude Code day to day.
 
@@ -133,8 +133,8 @@ export ANTHROPIC_AUTH_TOKEN="<your DeepSeek key>"
 export ANTHROPIC_MODEL="deepseek-v4-pro[1m]"
 export ANTHROPIC_DEFAULT_OPUS_MODEL="deepseek-v4-pro[1m]"
 export ANTHROPIC_DEFAULT_SONNET_MODEL="deepseek-v4-pro[1m]"
-export ANTHROPIC_DEFAULT_HAIKU_MODEL="deepseek-v4-flash"
-export CLAUDE_CODE_SUBAGENT_MODEL="deepseek-v4-flash"
+export ANTHROPIC_DEFAULT_HAIKU_MODEL="deepseek-flash"
+export CLAUDE_CODE_SUBAGENT_MODEL="deepseek-flash"
 export CLAUDE_CODE_EFFORT_LEVEL="max"
 
 exec claude --dangerously-skip-permissions "$@"
